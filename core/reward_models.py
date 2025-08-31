@@ -175,13 +175,18 @@ class RLHFFlow(PRM):
                     :, :, 0
                 ]  # 0 means the prob of + (1 mean -)
 
-                for i in range(len(convs_batch)):
+                for j in range(len(convs_batch)):
                     # We slice on the N-1 token since the model is trained to predict the Nth one ("+" in this case)
-                    step_scores_flat = scores[i, :-1][
-                        inputs2_batch[i, 1:] == special_tok_id
+                    step_scores_flat = scores[j, :-1][
+                        inputs2_batch[j, 1:] == special_tok_id
                     ].tolist()
                     output_scores.append(step_scores_flat)
-
+            del logits
+            del scores
+            del inputs_batch
+            del inputs2_batch
+            gc.collect()
+            torch.cuda.empty_cache()
         # reshape the output scores to match the input
         reshaped_output_scores = []
         counter = 0
@@ -336,7 +341,11 @@ class RLHFFlow2(PRM):
                         inputs2_batch[i, 1:] == special_tok_id
                     ].tolist()
                     output_scores.append(step_scores_flat)
-
+                del logits
+                del scores
+                torch.cuda.empty_cache()
+                gc.collect()
+                
         # reshape the output scores to match the input
         reshaped_output_scores = []
         counter = 0
@@ -385,8 +394,8 @@ class SkyworkO1(PRM):
             input_ids, attention_mask, reward_flags = prepare_batch_input_for_model(
                 input_ids, reward_flags, self.tokenizer.pad_token_id
             )
-            print(input_ids.shape)
-            print(attention_mask.shape)
+            # print(input_ids.shape)
+            # print(attention_mask.shape)
             device = self.model.pretrained_model.device
             device = "cuda"
             # print(device)

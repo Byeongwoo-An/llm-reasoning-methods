@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=multi-gpu    # Job name
+#SBATCH --job-name=multi-gpu_windfall    # Job name
 #SBATCH --account=windfall
 #SBATCH --partition=gpu_windfall
 #SBATCH --nodes=1
@@ -10,16 +10,16 @@
 #SBATCH --error=logs/%x-%j_%A_%a.err    # Standard error
 #SBATCH --time=24:00:00                  # Time limit hrs:min:sec
 
-'''Usage:
+# Usage:
 # Best-of-N on the MATH-500 dataset
 
-sbatch recipes/launch_array.slurm recipes/Llama-3.2-1B-Instruct/best_of_n.yaml \
-    --hub_dataset_id=<YOUR_ORG>/Llama-3.2-1B-Instruct-bon-completions
-'''
+# sbatch recipes/launch_array.slurm recipes/Llama-3.2-1B-Instruct/best_of_n.yaml \
+#    --hub_dataset_id=<YOUR_ORG>/Llama-3.2-1B-Instruct-bon-completions
+
 
 source ~/.bashrc
 set -x -e
-micromamba activate py311
+conda activate llm-reasoning
 
-python generate_drs_prm800k_v12.py
+python generate_drs_nnpca_prm800k_v11_slurm.py --d 
 

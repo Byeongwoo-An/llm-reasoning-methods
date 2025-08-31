@@ -2,7 +2,6 @@ import os, psutil, gc
 import time 
 import json
 import pprint
-
 from collections import defaultdict
 import random
 import numpy as np
@@ -12,6 +11,8 @@ import torch.distributed as dist
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from vllm import LLM, SamplingParams, PoolingParams
 
+import sys
+sys.path.append('./search-and-learn/src')
 from sal.config import Config
 from sal.utils.score import score, aggregate_scores
 from core.reward_models import RLHFFlow
@@ -85,7 +86,7 @@ def compute_completion_scores(config_name, dataset, prm, num_trials, config):
 def main():
     
     # base_dir
-    base_dir = '/groups/kjun/tnn/datasets/'
+    base_dir = '/groups/kjun/woo/datasets/'
     
     # dataset path
     data_dir = base_dir + "/prm800k/math_splits"
@@ -106,7 +107,7 @@ def main():
     else:
         print("CUDA is not available.")
 
-    prm = RLHFFlow(model_path=prm_tokenizer_dir, device_map='cuda:3')
+    prm = RLHFFlow(model_path=prm_tokenizer_dir, device_map='cuda:0')
 
     # general params
     config = Config()
@@ -123,14 +124,56 @@ def main():
     dataset = dataset.filter(lambda example: example['level'] == level)
     if config.dataset_start is not None and config.dataset_end is not None:
         dataset = dataset.select(range(config.dataset_start, config.dataset_end))
-    
-    # run search_algo and save results
-    config_name = f"sdp--n-8--bw-4--d-40--lam-10--True--dalpha-0--dbeta-1.0--ppl-True--level-4--v11--trial-4"
-    print(f"config_name = {config_name}")
-    
-    compute_completion_scores(config_name, dataset, prm, num_trials=1, config=config)
-    
-    # dist.destroy_process_group()
+        
+# original        
+    # for trial_idx in range(1):
+    #     config_name = f"sdp--n-8--bw-4--d-40--lam-10.0--True--dalpha-1.0--dbeta-0.0--ppl-False--level-4--v11_prm--dim--4096--trial-{trial_idx}-1"
+    #     # generate_sdp--n-8--bw-4--d-40--lam-10.0--True--dalpha-0.1--dbeta-1.0--ppl-False--level-4--v11_prm--dim--4096--trial-{trial_idx}-1
+    #     print(f"config_name = {config_name}")
+    #     compute_completion_scores(config_name, dataset, prm, num_trials=1, config=config)
+    #     torch.cuda.empty_cache()
+    #     gc.collect()
 
+    dims = [2048]
+    
+    ab_combinations = [
+        (0.0, 1.0),
+        (0.1, 1.0),
+        (1.0, 1.0),
+        (10.0, 1.0),
+        (100.0, 1.0),
+        (1.0, 0.0),
+    ]
+
+    for dim in dims:
+        for dalpha, dbeta in ab_combinations:
+            for trial_idx in range(1):
+                config_name = f"sdp--n-8--bw-4--d-40--lam-1.0--True--dalpha-{dalpha}--dbeta-{dbeta}--ppl-False--level-4--v11--dim--{dim}--trial-{trial_idx}"
+                
+                print("=====================================================")
+                print(f"Running experiment for: {config_name}")
+                print("=====================================================")
+    
+                compute_completion_scores(config_name, dataset, prm, num_trials=1, config=config)
+                torch.cuda.empty_cache()
+                gc.collect()
+    
+    dist.destroy_process_group()
+
+    # lam_list = [10.0]
+    # dalpha_list = [0.0]
+    
+    # for lam in lam_list:
+    #     for dalpha in dalpha_list:
+    #         for trial_idx in range(1):
+                
+    #             config_name = f"sdp--n-8--bw-4--d-40--lam-{lam}--True--dalpha-{dalpha}--dbeta-1.0--ppl-False--level-4--v11--dim--128--trial-{trial_idx}"
+    #             compute_completion_scores(config_name, dataset, prm, num_trials=1, config=config)
+    
+    #             torch.cuda.empty_cache()
+    #             gc.collect()
+
+
+            
 if __name__ == "__main__":
     main()

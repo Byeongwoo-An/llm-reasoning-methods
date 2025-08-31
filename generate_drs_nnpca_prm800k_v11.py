@@ -12,23 +12,31 @@ import torch.distributed as dist
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from vllm import LLM, SamplingParams, PoolingParams
 
+import sys
+sys.path.append('./search-and-learn/src')
 from sal.config import Config
 
-from core import diverse_reward_search
+from core import diverse_reward_search_nnpca
 from core.reward_models import RLHFFlow
 
 from utils.load_data import load_data_prm800k
 
+# 파일 경로 수정
+# diverse_reward_search 다시 정의하기
+# train trial, 임베딩 차원, lambda alpha 확인하기
+# 문제랑 dim 확인
 
 APPROACHES = {
     # "bon": best_of_n.best_of_n_v11,
-    "diverse_reward_search": diverse_reward_search.diverse_search
+    "diverse_reward_search": diverse_reward_search_nnpca.diverse_search
 }
+
+
 
 def main():
     
     # base_dir
-    base_dir = '/groups/kjun/tnn/datasets/'
+    base_dir = '/groups/kjun/woo/datasets/'
     
     # dataset path
     data_dir = base_dir + "/prm800k/math_splits"
@@ -61,13 +69,12 @@ def main():
     config.seed = 0
     
     # diverse_select params
-    config.lam = 10                   # we set V = lam*I
     config.normalize_embeds = True    # whether to noramlize embeds
 
     config.ds_beta = 1.0                # coefs for prm scores
+    config.use_ppl = False             # perplexity of a trajectory so far
     config.ds_alpha = 100.0             # coefs for diversity scores, combined_score = prm*beta + diversity*alpha
-    config.use_ppl = False             # perplexity of a trajectory so far 
-
+    config.lam = 1.0                   # we set V = lam*I
     config.version = "v11"
     
     # baseline: gpu_memory_utilization=0.2
@@ -81,9 +88,9 @@ def main():
         max_model_len = 5000,
         dtype = "float16",
         seed = config.seed)
-
+    
     tokenizer = AutoTokenizer.from_pretrained(llm_tokenizer_dir)
-    llm_tf = AutoModelForCausalLM.from_pretrained(llm_tokenizer_dir).to("cuda:0")
+    llm_tf = AutoModelForCausalLM.from_pretrained(llm_tokenizer_dir).to("cuda:1")
     tokenizer.pad_token = tokenizer.eos_token
     tokenizer.padding_side = 'right'
     llm_tf.eval()
@@ -91,15 +98,16 @@ def main():
     gc.collect();torch.cuda.empty_cache();
     print('#--- memory:', torch.cuda.memory_allocated(0)/(1024**3))
 
-    prm = RLHFFlow(model_path=prm_tokenizer_dir, device_map='cuda:0')
+    prm = RLHFFlow(model_path=prm_tokenizer_dir, device_map='cuda:2')
 
     #  load data 
     data_by_levels = load_data_prm800k(data_dir)
     
     level = 4                                   # level of difficulty of questions
+    dim = 2048
     num_questions = len(data_by_levels[level])  # level 4 has 128 questions
     # num_questions = 2
-    num_trials = 5
+    num_trials = 1
     print(f"num_questions = {num_questions}")
     print(f"num_trials = {num_trials}")
     
@@ -116,15 +124,15 @@ def main():
     print(config_name)
             
     start_time = time.time()
-    for trial_idx in range(3,5):
+    for trial_idx in range(1):
         np.random.seed(100000+trial_idx)
         random.seed(100000+trial_idx)
         torch.manual_seed(100000+trial_idx)
         torch.cuda.manual_seed(100000+trial_idx)
         
         # best_of_n(batch_of_questions, config, llm_vllm, random_seeds[trial_idx])
-        results = search_algo(batch_of_questions, config, llm_vllm, llm_tf, tokenizer, prm)
-        with open(f"results/generate_{config_name}--trial-{trial_idx}.jsonl", 'w', encoding = 'utf-8') as fout:
+        results = search_algo(batch_of_questions, config, llm_vllm, llm_tf, tokenizer, prm, dim)
+        with open(f"results/generate_{config_name}--dim--{dim}--trial-{trial_idx}.jsonl", 'w', encoding = 'utf-8') as fout:
             json.dump(results, fout)
             fout.write('\n')
     

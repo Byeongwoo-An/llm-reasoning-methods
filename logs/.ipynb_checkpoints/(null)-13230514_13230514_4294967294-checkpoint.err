@@ -1,0 +1,59 @@
++ conda activate llm-reasoning
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate llm-reasoning
++ '[' -n '' ']'
++ local ask_conda
+++ PS1=
+++ __conda_exe shell.posix activate llm-reasoning
+++ /home/u9/abw0830/anaconda3/bin/conda shell.posix activate llm-reasoning
++ ask_conda='PS1='\''(llm-reasoning) '\''
+export PATH='\''/home/u9/abw0830/anaconda3/envs/llm-reasoning/bin:/opt/ohpc/pub/mpi/libfabric/1.18.0/bin:/opt/ohpc/pub/mpi/ucx-ohpc/1.17.0/bin:/opt/ohpc/pub/libs/hwloc/bin:/opt/ohpc/pub/mpi/openmpi5-gnu13/5.0.5/bin:/opt/ohpc/pub/compiler/gcc/13.2.0/bin:/opt/ohpc/pub/utils/prun/2.2:/opt/ohpc/pub/utils/autotools/bin:/opt/ohpc/pub/bin:/home/u9/abw0830/anaconda3/condabin:/opt/TurboVNC/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/home/u9/abw0830/.local/bin:/home/u9/abw0830/bin'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_PROMPT_MODIFIER='\''(llm-reasoning) '\''
+export CONDA_EXE='\''/home/u9/abw0830/anaconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/home/u9/abw0830/anaconda3/bin/python'\'''
++ eval 'PS1='\''(llm-reasoning) '\''
+export PATH='\''/home/u9/abw0830/anaconda3/envs/llm-reasoning/bin:/opt/ohpc/pub/mpi/libfabric/1.18.0/bin:/opt/ohpc/pub/mpi/ucx-ohpc/1.17.0/bin:/opt/ohpc/pub/libs/hwloc/bin:/opt/ohpc/pub/mpi/openmpi5-gnu13/5.0.5/bin:/opt/ohpc/pub/compiler/gcc/13.2.0/bin:/opt/ohpc/pub/utils/prun/2.2:/opt/ohpc/pub/utils/autotools/bin:/opt/ohpc/pub/bin:/home/u9/abw0830/anaconda3/condabin:/opt/TurboVNC/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/home/u9/abw0830/.local/bin:/home/u9/abw0830/bin'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_PROMPT_MODIFIER='\''(llm-reasoning) '\''
+export CONDA_EXE='\''/home/u9/abw0830/anaconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/home/u9/abw0830/anaconda3/bin/python'\'''
+++ PS1='(llm-reasoning) '
+++ export PATH=/home/u9/abw0830/anaconda3/envs/llm-reasoning/bin:/opt/ohpc/pub/mpi/libfabric/1.18.0/bin:/opt/ohpc/pub/mpi/ucx-ohpc/1.17.0/bin:/opt/ohpc/pub/libs/hwloc/bin:/opt/ohpc/pub/mpi/openmpi5-gnu13/5.0.5/bin:/opt/ohpc/pub/compiler/gcc/13.2.0/bin:/opt/ohpc/pub/utils/prun/2.2:/opt/ohpc/pub/utils/autotools/bin:/opt/ohpc/pub/bin:/home/u9/abw0830/anaconda3/condabin:/opt/TurboVNC/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/home/u9/abw0830/.local/bin:/home/u9/abw0830/bin
+++ PATH=/home/u9/abw0830/anaconda3/envs/llm-reasoning/bin:/opt/ohpc/pub/mpi/libfabric/1.18.0/bin:/opt/ohpc/pub/mpi/ucx-ohpc/1.17.0/bin:/opt/ohpc/pub/libs/hwloc/bin:/opt/ohpc/pub/mpi/openmpi5-gnu13/5.0.5/bin:/opt/ohpc/pub/compiler/gcc/13.2.0/bin:/opt/ohpc/pub/utils/prun/2.2:/opt/ohpc/pub/utils/autotools/bin:/opt/ohpc/pub/bin:/home/u9/abw0830/anaconda3/condabin:/opt/TurboVNC/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/home/u9/abw0830/.local/bin:/home/u9/abw0830/bin
+++ export CONDA_SHLVL=1
+++ CONDA_SHLVL=1
+++ export 'CONDA_PROMPT_MODIFIER=(llm-reasoning) '
+++ CONDA_PROMPT_MODIFIER='(llm-reasoning) '
+++ export CONDA_EXE=/home/u9/abw0830/anaconda3/bin/conda
+++ CONDA_EXE=/home/u9/abw0830/anaconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/home/u9/abw0830/anaconda3/bin/python
+++ CONDA_PYTHON_EXE=/home/u9/abw0830/anaconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ python generate_drs_nnpca_prm800k_v11.py --d
+/home/u9/abw0830/anaconda3/envs/llm-reasoning/lib/python3.10/site-packages/vllm/connections.py:8: RuntimeWarning: Failed to read commit hash:
+No module named 'vllm._version'
+  from vllm.version import __version__ as VLLM_VERSION
+/home/u9/abw0830/anaconda3/envs/llm-reasoning/lib/python3.10/site-packages/xformers/ops/fmha/flash.py:211: FutureWarning: `torch.library.impl_abstract` was renamed to `torch.library.register_fake`. Please use that instead; we will remove `torch.library.impl_abstract` in a future version of PyTorch.
+  @torch.library.impl_abstract("xformers_flash::flash_fwd")
+/home/u9/abw0830/anaconda3/envs/llm-reasoning/lib/python3.10/site-packages/xformers/ops/fmha/flash.py:344: FutureWarning: `torch.library.impl_abstract` was renamed to `torch.library.register_fake`. Please use that instead; we will remove `torch.library.impl_abstract` in a future version of PyTorch.
+  @torch.library.impl_abstract("xformers_flash::flash_bwd")
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:01<00:00,  1.23s/it]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:01<00:00,  1.23s/it]
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  1.56it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.38it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.35it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.99it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.73it/s]
+/home/u9/abw0830/llm-reasoning-methods/core/diverse_reward_search_nnpca.py:325: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  embeds_model.load_state_dict(torch.load(model_path))

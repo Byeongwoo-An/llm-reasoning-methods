@@ -1,0 +1,29 @@
+['0', '1', '2', '3']
+WARNING 08-27 11:41:06 config.py:1674] Casting torch.bfloat16 to torch.float16.
+INFO 08-27 11:41:12 llm_engine.py:237] Initializing an LLM engine (vdev) with config: model='/groups/kjun/woo/datasets//Llama-3.2-1B-Instruct', speculative_config=None, tokenizer='/groups/kjun/woo/datasets//Llama-3.2-1B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config=None, rope_scaling=None, rope_theta=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.float16, max_seq_len=5000, download_dir=None, load_format=LoadFormat.AUTO, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, quantization_param_path=None, device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='outlines'), observability_config=ObservabilityConfig(otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=0, served_model_name=/groups/kjun/woo/datasets//Llama-3.2-1B-Instruct, use_v2_block_manager=True, num_scheduler_steps=1, chunked_prefill_enabled=False multi_step_stream_outputs=True, enable_prefix_caching=False, use_async_output_proc=True, use_cached_outputs=False, mm_processor_kwargs=None)
+INFO 08-27 11:41:13 selector.py:224] Cannot use FlashAttention-2 backend for Volta and Turing GPUs.
+INFO 08-27 11:41:13 selector.py:115] Using XFormers backend.
+INFO 08-27 11:41:13 model_runner.py:1060] Starting to load model /groups/kjun/woo/datasets//Llama-3.2-1B-Instruct...
+INFO 08-27 11:41:13 selector.py:224] Cannot use FlashAttention-2 backend for Volta and Turing GPUs.
+INFO 08-27 11:41:13 selector.py:115] Using XFormers backend.
+INFO 08-27 11:41:15 model_runner.py:1071] Loading model weights took 2.3185 GB
+INFO 08-27 11:41:15 gpu_executor.py:122] # GPU blocks: 4045, # CPU blocks: 8192
+INFO 08-27 11:41:15 gpu_executor.py:126] Maximum concurrency for 5000 tokens per request: 12.94x
+INFO 08-27 11:41:17 model_runner.py:1402] Capturing the model for CUDA graphs. This may lead to unexpected consequences if the model is not static. To run the model in eager mode, set 'enforce_eager=True' or use '--enforce-eager' in the CLI.
+INFO 08-27 11:41:17 model_runner.py:1406] CUDA graphs can take additional 1~3 GiB memory per GPU. If you are running out of memory, consider decreasing `gpu_memory_utilization` or enforcing eager mode. You can also reduce the `max_num_seqs` as needed to decrease memory usage.
+INFO 08-27 11:41:28 model_runner.py:1530] Graph capturing finished in 12 secs.
+#--- memory: 4.325901985168457
+1: 43
+2: 90
+3: 105
+4: 128
+5: 134
+num_questions = 128
+num_trials = 1
+<function diverse_search at 0x14c38b34e0c0>
+sdp--n-8--bw-4--d-40--lam-100.0--True--dalpha-1.0--dbeta-0.0--ppl-False--level-4--v11_prm
+WARNING 08-27 11:41:38 scheduler.py:1484] Sequence group 256 is preempted by PreemptionMode.RECOMPUTE mode because there is not enough KV cache space. This can affect the end-to-end performance. Increase gpu_memory_utilization or tensor_parallel_size to provide more KV cache memory. total_num_cumulative_preemption=1
+trial 0
+it takes 181.5151s per question
+it takes 23233.9353s per trial
+it takes 23233.9354s in total
